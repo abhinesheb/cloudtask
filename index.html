@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>CloudTask | Focused work, beautifully organized</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CloudTask home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Cloud<span class="brand-accent">Task</span></span>
+      </a>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" type="button"><span class="nav-icon">&#9632;</span> My tasks</button>
+        <button class="nav-item" type="button" id="todayFilter"><span class="nav-icon">&#9711;</span> Today</button>
+        <button class="nav-item" type="button" id="upcomingFilter"><span class="nav-icon">&#8594;</span> Upcoming</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-label"><span>Categories</span><button class="icon-button" type="button" aria-label="Add category" title="Add category">+</button></div>
+        <div class="category-list">
+          <button class="category-link" data-category-filter="Work" type="button"><span class="category-dot work"></span> Work <span class="category-count" id="workCount">0</span></button>
+          <button class="category-link" data-category-filter="Personal" type="button"><span class="category-dot personal"></span> Personal <span class="category-count" id="personalCount">0</span></button>
+          <button class="category-link" data-category-filter="Study" type="button"><span class="category-dot study"></span> Study <span class="category-count" id="studyCount">0</span></button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer"><span class="status-dot"></span> All changes saved locally</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="greeting">GOOD MORNING</p>
+          <h1>My tasks</h1>
+          <p class="date-line" id="currentDate"></p>
+        </div>
+        <div class="topbar-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon">&#9790;</span></button><div class="profile" aria-label="Your profile"><span class="profile-avatar">CT</span><span class="profile-name">You</span><span class="profile-chevron">&#8964;</span></div></div>
+      </header>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card stat-total"><div class="stat-icon">&#9632;</div><div><p>Total tasks</p><strong id="totalCount">0</strong></div><span class="stat-detail" id="totalDetail">Ready when you are</span></article>
+        <article class="stat-card stat-completed"><div class="stat-icon">&#10003;</div><div><p>Completed</p><strong id="completedCount">0</strong></div><span class="stat-detail" id="completedDetail">0% of all tasks</span></article>
+        <article class="stat-card stat-pending"><div class="stat-icon">&#9675;</div><div><p>Pending</p><strong id="pendingCount">0</strong></div><span class="stat-detail" id="pendingDetail">Nothing waiting</span></article>
+      </section>
+
+      <section class="workspace-panel">
+        <div class="section-heading">
+          <div><h2 id="listTitle">All tasks</h2><p>Capture the small steps that move your day forward.</p></div>
+          <div class="view-controls"><button class="view-button active" type="button" aria-label="List view" title="List view">&#9776;</button><button class="view-button" type="button" aria-label="Grid view" title="Grid view">&#9638;</button></div>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <div class="input-wrap"><span class="plus-icon">+</span><input id="taskInput" type="text" placeholder="What needs to be done?" autocomplete="off" required maxlength="120" aria-label="Task name"></div>
+          <div class="form-options">
+            <label class="select-wrap"><span class="field-icon">&#9632;</span><select id="categorySelect" aria-label="Category"><option value="Work">Work</option><option value="Personal">Personal</option><option value="Study">Study</option></select></label>
+            <label class="select-wrap"><span class="field-icon priority-icon">!</span><select id="prioritySelect" aria-label="Priority"><option value="Medium">Medium priority</option><option value="High">High priority</option><option value="Low">Low priority</option></select></label>
+            <label class="date-wrap"><span class="field-icon">&#128197;</span><input id="dueDateInput" type="date" aria-label="Due date"></label>
+            <button class="add-button" type="submit"><span>+</span> Add task</button>
+          </div>
+        </form>
+
+        <div class="task-toolbar"><div class="filter-tabs" role="tablist" aria-label="Task filters"><button class="filter-tab active" type="button" data-filter="all">All <span id="allFilterCount">0</span></button><button class="filter-tab" type="button" data-filter="pending">Pending <span id="pendingFilterCount">0</span></button><button class="filter-tab" type="button" data-filter="completed">Completed <span id="completedFilterCount">0</span></button></div><div class="toolbar-actions"><label class="search-wrap"><span aria-hidden="true">&#128269;</span><input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label><label class="priority-filter-wrap"><span class="filter-label">Priority</span><select id="priorityFilter" aria-label="Filter by priority"><option value="all">All</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label><button class="clear-button" id="clearCompleted" type="button">Clear completed</button></div></div>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
